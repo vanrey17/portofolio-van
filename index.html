@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -13,11 +14,32 @@
 
 
 
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+
   <!-- Custom CSS -->
   <link rel="stylesheet" href="style.css" />
+
+  <!-- Prevent theme flash -->
+  <script>
+    (function () {
+      const savedTheme = localStorage.getItem('portfolio-theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    })();
+  </script>
 </head>
 
-<body class="bg-dark text-white">
+<body class="theme-body">
+
+  <!-- AMBIENT LIGHT BLUE GLOW (Google Student Ambassador vibe) -->
+  <div class="ambient-bg" aria-hidden="true">
+    <span class="ambient-orb orb-1"></span>
+    <span class="ambient-orb orb-2"></span>
+    <span class="ambient-orb orb-3"></span>
+  </div>
 
   <!-- VIDEO BACKGROUND -->
   <video autoplay muted loop playsinline class="bg-video">
@@ -25,15 +47,28 @@
   </video>
 
   <!-- NAVBAR -->
-  <nav class="navbar navbar-expand-lg navbar-dark fixed-top bg-transparent">
+  <nav class="navbar navbar-expand-lg fixed-top theme-navbar">
     <div class="container">
-      <a class="navbar-brand fw-semibold" href="#">Elvan Reynaldi</a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-        <span class="navbar-toggler-icon"></span>
-      </button>
+      <a class="navbar-brand fw-semibold" href="#">
+        <span class="brand-dot" aria-hidden="true"></span>Elvan Reynaldi
+      </a>
 
-      <div class="collapse navbar-collapse" id="navbarNav">
-        <ul class="navbar-nav ms-auto">
+      <div class="d-flex align-items-center gap-2 order-lg-2">
+        <button id="themeToggle" class="theme-toggle-btn" type="button" aria-label="Toggle Light/Dark Theme"
+          title="Ganti Tema Terang / Gelap">
+          <i class="fa-solid fa-sun icon-sun" aria-hidden="true"></i>
+          <i class="fa-solid fa-moon icon-moon" aria-hidden="true"></i>
+          <span class="theme-toggle-label">Light</span>
+        </button>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+          aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+      </div>
+
+      <div class="collapse navbar-collapse order-lg-1" id="navbarNav">
+        <ul class="navbar-nav ms-auto me-lg-3">
           <li class="nav-item"><a class="nav-link" href="#about">Profil</a></li>
           <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
           <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
@@ -45,26 +80,57 @@
   </nav>
 
   <!-- HERO SECTION -->
-  <section class="hero-section text-white" id="about">
+  <section class="hero-section" id="about">
+    <!-- FLOATING GEMINI ICONS BACKGROUND (16 abstract scattered icons) -->
+    <div class="hero-floating-icons" aria-hidden="true">
+      <!-- Set 1 -->
+      <img src="image/folder%20gemini/roket.png" alt="" class="float-icon icon-1" />
+      <img src="image/folder%20gemini/Dp1knFvUlV8vFJKm3GpqY4mrdY.png" alt="" class="float-icon icon-2" />
+      <img src="image/folder%20gemini/sqsbIoeT35MNu9QMBDbsVW7Q92c.png" alt="" class="float-icon icon-3" />
+      <img src="image/folder%20gemini/speak.png" alt="" class="float-icon icon-4" />
+      <img src="image/folder%20gemini/9W4wo8I6Ijq28g77CQEdjd93c.png" alt="" class="float-icon icon-5" />
+      <img src="image/folder%20gemini/l1vOc7faCznTtig2DdK65Vh70o.png" alt="" class="float-icon icon-6" />
+      <img src="image/folder%20gemini/rLzMJOcV2lfnnS1g9Ax4OauCn0.png" alt="" class="float-icon icon-7" />
+      <img src="image/folder%20gemini/wF22dWLeeR6wzFkYFEYJxiFdBoY.png" alt="" class="float-icon icon-8" />
+      <!-- Set 2 (Double) -->
+      <img src="image/folder%20gemini/roket.png" alt="" class="float-icon icon-9" />
+      <img src="image/folder%20gemini/Dp1knFvUlV8vFJKm3GpqY4mrdY.png" alt="" class="float-icon icon-10" />
+      <img src="image/folder%20gemini/sqsbIoeT35MNu9QMBDbsVW7Q92c.png" alt="" class="float-icon icon-11" />
+      <img src="image/folder%20gemini/speak.png" alt="" class="float-icon icon-12" />
+      <img src="image/folder%20gemini/9W4wo8I6Ijq28g77CQEdjd93c.png" alt="" class="float-icon icon-13" />
+      <img src="image/folder%20gemini/l1vOc7faCznTtig2DdK65Vh70o.png" alt="" class="float-icon icon-14" />
+      <img src="image/folder%20gemini/rLzMJOcV2lfnnS1g9Ax4OauCn0.png" alt="" class="float-icon icon-15" />
+      <img src="image/folder%20gemini/wF22dWLeeR6wzFkYFEYJxiFdBoY.png" alt="" class="float-icon icon-16" />
+    </div>
+
     <div class="container">
       <div class="row align-items-center">
-        <div class="col-md-6 text-center mb-4 mb-md-0">
-          <img src="image/fotoelvan1.png" alt="Elvan Reynaldi" class="hero-img" />
+        <div class="col-md-5 text-center mb-4 mb-md-0">
+          <img src="image/gsaelvan.png" alt="Elvan Reynaldi" class="hero-img" />
         </div>
 
         <div class="col-md-6">
-          <h1 class="fw-semibold text-info">I'm</h1>
+          <div class="gsa-badge mb-3">
+            <span class="gsa-dots" aria-hidden="true">
+              <span class="dot-blue"></span>
+              <span class="dot-red"></span>
+              <span class="dot-yellow"></span>
+              <span class="dot-green"></span>
+            </span>
+            <span>Google Student Ambassador</span>
+          </div>
+          <h1 class="fw-semibold hero-greeting">I'm</h1>
           <h1 class="header-tittle">Elvan Reynaldi</h1>
-          <h2>
+          <h2 class="hero-typed-title">
             <span class="typed-text-output"></span>
           </h2>
 
-          <p class="mb-4">
+          <p class="mb-4 hero-typed-desc">
             <span class="typed-desc"></span>
           </p>
-          <div class="d-flex flex-wrap gap-3 mb-3">
-            <a href="image/CV ELVAN REYNALDI.pdf" class="btn btn-outline-light">Download CV</a>
-            <a href="#skills" class="btn btn-outline-light">Get Started</a>
+          <div class="d-flex flex-wrap gap-3 mb-3 hero-actions">
+            <a href="image/CV ELVAN REYNALDI.pdf" class="btn btn-hero-primary">Download CV</a>
+            <a href="#skills" class="btn btn-outline-light btn-hero-outline">Get Started</a>
           </div>
         </div>
       </div>
@@ -75,54 +141,111 @@
   <section id="skills">
     <div class="container">
       <h2 class="section-title">My Skills</h2>
-      <div class="row g-4 text-center swipe-up">
-        
-        <div class="col-md-4">
-          <div class="skill-box">
-            <i class="bx bxl-html5"></i>
-            <h4>HTML5</h4>
-            <p>Membangun struktur konten web yang semantik, mudah diakses (accessible), dan sesuai standar W3C untuk fondasi website yang kokoh.</p>
-          </div>
-        </div>
-        
-        <div class="col-md-4">
-          <div class="skill-box">
-            <i class="bx bxl-css3"></i>
-            <h4>CSS3</h4>
-            <p>Menguasai styling dengan teknik modern seperti Flexbox, Grid, dan penggunaan preprocessor (Sass/Less) untuk desain yang responsif dan estetis.</p>
-          </div>
-        </div>
-        
-        <div class="col-md-4">
-          <div class="skill-box">
-            <i class="bx bxl-javascript"></i>
-            <h4>JavaScript</h4>
-            <p>Mengembangkan fungsionalitas web yang dinamis dan interaktif (DOM Manipulation, AJAX, ES6+) untuk meningkatkan pengalaman pengguna.</p>
-          </div>
-        </div>
-        
-        <div class="col-md-4">
-          <div class="skill-box">
-            <i class="fa-solid fa-globe"></i>
-            <h4>Networking</h4>
-            <p>Mampu merancang, mengkonfigurasi, dan mengelola arsitektur jaringan yang terstruktur (LAN/WAN) untuk menjamin konektivitas dan keamanan data, 
-              serta membagi jaringan yang merata dan stabil.</p>
-          </div>
-        </div>
-        
-        <div class="col-md-4">
-          <div class="skill-box">
-            <i class="bi bi-display"></i>
-            <h4>Computing</h4>
-            <p>Mengimplementasikan desain responsif menggunakan framework seperti Bootstrap dan prinsip Mobile-First, serta memahami dasar-dasar sistem operasi dan perangkat keras.</p>
+      <div class="row g-4">
+
+        <!-- 1. Full-Stack Web Development -->
+        <div class="col-12 col-lg-6 swipe-up">
+          <div class="skill-box skill-category-card">
+            <div class="skill-card-header">
+              <div class="skill-icon-wrap">
+                <i class="bx bx-code-alt"></i>
+              </div>
+              <div>
+                <span class="skill-eyebrow">01 / Web Engineering</span>
+                <h4>Full-Stack Web Development</h4>
+              </div>
+            </div>
+            <div class="skill-pills">
+              <span class="skill-pill">PHP (Native &amp; Laravel)</span>
+              <span class="skill-pill">HTML5 &amp; CSS3</span>
+              <span class="skill-pill">Tailwind CSS</span>
+              <span class="skill-pill">Bootstrap 5</span>
+              <span class="skill-pill">JavaScript (React.js, Next.js, jQuery, Alpine.js, p5.js)</span>
+              <span class="skill-pill">MySQL / MariaDB &amp; PostgreSQL</span>
+              <span class="skill-pill">REST API &amp; Custom URL Routing</span>
+            </div>
           </div>
         </div>
 
-        <div class="col-md-4">
-          <div class="skill-box">
-            <i class="fa-brands fa-python"></i>
-            <h4>Python</h4>
-            <p>Menulis kode yang bersih, efisien, dan maintainable, dengan fokus pada scripting otomatisasi, analisis data, atau pengembangan backend (misalnya, dengan Django/Flask).</p>
+        <!-- 2. Cloud, IoT & Networking -->
+        <div class="col-12 col-lg-6 swipe-up">
+          <div class="skill-box skill-category-card">
+            <div class="skill-card-header">
+              <div class="skill-icon-wrap">
+                <i class="bx bx-chip"></i>
+              </div>
+              <div>
+                <span class="skill-eyebrow">02 / Connected Systems</span>
+                <h4>Cloud, IoT &amp; Networking</h4>
+              </div>
+            </div>
+            <div class="skill-pills">
+              <span class="skill-pill">AWS EC2 &amp; Cloud Telemetry</span>
+              <span class="skill-pill">Mosquitto MQTT / EMQX</span>
+              <span class="skill-pill">ESP32 &amp; Arduino Uno (C++)</span>
+              <span class="skill-pill">Sensor IoT (DHT22, MQ Series, Ultrasonik)</span>
+              <span class="skill-pill">Computer Networking (Mikrotik, Router Extender, Fiber Optic Mapping, CCTV)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Data Science, AI & Machine Learning -->
+        <div class="col-12 col-lg-6 swipe-up">
+          <div class="skill-box skill-category-card">
+            <div class="skill-card-header">
+              <div class="skill-icon-wrap">
+                <i class="bx bx-brain"></i>
+              </div>
+              <div>
+                <span class="skill-eyebrow">03 / Intelligent Systems</span>
+                <h4>Data Science, AI &amp; Machine Learning</h4>
+              </div>
+            </div>
+            <div class="skill-pills">
+              <span class="skill-pill">Python (FastAPI, Streamlit, Pandas, Scikit-learn)</span>
+              <span class="skill-pill">Fuzzy Tsukamoto &amp; Basic Machine Learning</span>
+              <span class="skill-pill">Gemini API / AI Integration</span>
+              <span class="skill-pill">Data Scraping (yt-dlp, Requests, Playwright)</span>
+              <span class="skill-pill">Data Validation &amp; Analysis (SPSS)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Tools & Soft Skills -->
+        <div class="col-12 col-lg-6 swipe-up">
+          <div class="skill-box skill-category-card">
+            <div class="skill-card-header">
+              <div class="skill-icon-wrap">
+                <i class="bx bx-wrench"></i>
+              </div>
+              <div>
+                <span class="skill-eyebrow">04 / Workflow &amp; Leadership</span>
+                <h4>Tools &amp; Soft Skills</h4>
+              </div>
+            </div>
+
+            <div class="skill-subgroup">
+              <span class="skill-subgroup-label">Tools</span>
+              <div class="skill-pills">
+                <span class="skill-pill">Antigravity IDE</span>
+                <span class="skill-pill">Laragon</span>
+                <span class="skill-pill">Docker</span>
+                <span class="skill-pill">Git / GitHub</span>
+                <span class="skill-pill">Canva</span>
+                <span class="skill-pill">MS Office</span>
+              </div>
+            </div>
+
+            <div class="skill-subgroup">
+              <span class="skill-subgroup-label">Soft Skills</span>
+              <div class="skill-pills">
+                <span class="skill-pill is-soft">Team Management</span>
+                <span class="skill-pill is-soft">Project Leadership</span>
+                <span class="skill-pill is-soft">Problem Solving</span>
+                <span class="skill-pill is-soft">Technical Communication</span>
+                <span class="skill-pill is-soft">Time Management</span>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -131,7 +254,7 @@
   </section>
 
   <!-- PROJECTS SECTION -->
-  <section id="projects" class="bg-dark">
+  <section id="projects" class="theme-section-alt">
     <div class="container">
       <h2 class="section-title">Projects</h2>
       <div class="row g-4">
@@ -140,7 +263,8 @@
         <div class="col-12 col-md-6 col-lg-4 swipe-up">
           <article class="project-card">
             <div class="project-thumb">
-              <img src="image/project-grainbreath-ai.jpg" alt="GrainBreath AI (Prototype)" class="project-img object-cover" loading="lazy" onerror="this.classList.add('is-broken')" />
+              <img src="image/grainbreath.png" alt="GrainBreath AI (Prototype)" class="project-img object-cover"
+                loading="lazy" onerror="this.classList.add('is-broken')" />
               <div class="project-thumb-fallback" aria-hidden="true">
                 <i class="fa-solid fa-microchip"></i>
                 <span>GrainBreath AI</span>
@@ -153,7 +277,8 @@
                 <h5 class="project-title">GrainBreath AI (Prototype)</h5>
                 <p class="project-role"><i class="fa-regular fa-user"></i> Founder, Full-Stack &amp; IoT Developer</p>
               </div>
-              <p class="project-desc">Platform monitoring suhu dan kelembapan gudang gabah secara real-time berbasis IoT dan Machine Learning untuk menjaga kualitas penyimpanan hasil panen.</p>
+              <p class="project-desc">Platform monitoring suhu dan kelembapan gudang gabah secara real-time berbasis IoT
+                dan Machine Learning untuk menjaga kualitas penyimpanan hasil panen.</p>
               <div class="project-tags">
                 <span class="tech-tag">ESP32</span>
                 <span class="tech-tag">AWS EC2</span>
@@ -163,7 +288,8 @@
               </div>
               <div class="project-footer">
                 <span class="project-status">Prototype</span>
-                <a href="#" class="btn btn-project">Lihat Detail <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                <a href="#" class="btn btn-project">Lihat Detail <i
+                    class="fa-solid fa-arrow-up-right-from-square"></i></a>
               </div>
             </div>
           </article>
@@ -173,7 +299,8 @@
         <div class="col-12 col-md-6 col-lg-4 swipe-up">
           <article class="project-card">
             <div class="project-thumb">
-              <img src="image/project-steering-behaviors.jpg" alt="Simulasi 2D Steering Behaviors (Paper SENAFTI)" class="project-img object-cover" loading="lazy" onerror="this.classList.add('is-broken')" />
+              <img src="image/simulasi-2d.png" alt="Simulasi 2D Steering Behaviors (Paper SENAFTI)"
+                class="project-img object-cover" loading="lazy" onerror="this.classList.add('is-broken')" />
               <div class="project-thumb-fallback" aria-hidden="true">
                 <i class="fa-solid fa-diagram-project"></i>
                 <span>2D Steering Behaviors</span>
@@ -186,7 +313,9 @@
                 <h5 class="project-title">Simulasi 2D Steering Behaviors (Paper SENAFTI)</h5>
                 <p class="project-role"><i class="fa-regular fa-user"></i> Penulis Utama &amp; Developer</p>
               </div>
-              <p class="project-desc">Simulasi perilaku adaptif multi-agen 2D secara real-time dengan visualisasi vektor steering dan pencatatan data statistik CSV. Mendukung paper ilmiah yang diterima (minor revision) di konferensi nasional SENAFTI 2026.</p>
+              <p class="project-desc">Simulasi perilaku adaptif multi-agen 2D secara real-time dengan visualisasi vektor
+                steering dan pencatatan data statistik CSV. Mendukung paper ilmiah yang diterima (minor revision) di
+                konferensi nasional SENAFTI 2026.</p>
               <div class="project-tags">
                 <span class="tech-tag">p5.js</span>
                 <span class="tech-tag">JavaScript</span>
@@ -194,7 +323,8 @@
               </div>
               <div class="project-footer">
                 <span class="project-status">SENAFTI 2026 Paper</span>
-                <a href="#" class="btn btn-project">Lihat Detail <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                <a href="#" class="btn btn-project">Lihat Detail <i
+                    class="fa-solid fa-arrow-up-right-from-square"></i></a>
               </div>
             </div>
           </article>
@@ -204,7 +334,8 @@
         <div class="col-12 col-md-6 col-lg-4 swipe-up">
           <article class="project-card">
             <div class="project-thumb">
-              <img src="image/project-s-habitat.jpg" alt="S-HABITAT (Smart Home Livability Index)" class="project-img object-cover" loading="lazy" onerror="this.classList.add('is-broken')" />
+              <img src="image/s-habitat.png" alt="S-HABITAT (Smart Home Livability Index)"
+                class="project-img object-cover" loading="lazy" onerror="this.classList.add('is-broken')" />
               <div class="project-thumb-fallback" aria-hidden="true">
                 <i class="fa-solid fa-house-signal"></i>
                 <span>S-HABITAT</span>
@@ -217,7 +348,8 @@
                 <h5 class="project-title">S-HABITAT (Smart Home Livability Index)</h5>
                 <p class="project-role"><i class="fa-regular fa-user"></i> System Architect &amp; Developer</p>
               </div>
-              <p class="project-desc">Sistem penilaian indeks kelayakan huni dalam ruangan secara real-time menggunakan sensor lingkungan/gas dan metode inferensi logika Fuzzy Tsukamoto.</p>
+              <p class="project-desc">Sistem penilaian indeks kelayakan huni dalam ruangan secara real-time menggunakan
+                sensor lingkungan/gas dan metode inferensi logika Fuzzy Tsukamoto.</p>
               <div class="project-tags">
                 <span class="tech-tag">ESP32</span>
                 <span class="tech-tag">DHT22</span>
@@ -228,7 +360,8 @@
               </div>
               <div class="project-footer">
                 <span class="project-status">Academic Project</span>
-                <a href="#" class="btn btn-project">Lihat Detail <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                <a href="#" class="btn btn-project">Lihat Detail <i
+                    class="fa-solid fa-arrow-up-right-from-square"></i></a>
               </div>
             </div>
           </article>
@@ -238,7 +371,8 @@
         <div class="col-12 col-md-6 col-lg-4 swipe-up">
           <article class="project-card">
             <div class="project-thumb">
-              <img src="image/project-gudang-bersama-suyati.jpg" alt="Web Procurement PT Gudang Bersama Suyati" class="project-img object-cover" loading="lazy" onerror="this.classList.add('is-broken')" />
+              <img src="image/gbs.png" alt="Web Procurement PT Gudang Bersama Suyati" class="project-img object-cover"
+                loading="lazy" onerror="this.classList.add('is-broken')" />
               <div class="project-thumb-fallback" aria-hidden="true">
                 <i class="fa-solid fa-warehouse"></i>
                 <span>PT Gudang Bersama Suyati</span>
@@ -251,7 +385,8 @@
                 <h5 class="project-title">Web Procurement PT Gudang Bersama Suyati</h5>
                 <p class="project-role"><i class="fa-regular fa-user"></i> Freelance Web Developer</p>
               </div>
-              <p class="project-desc">Website profil perusahaan dan sistem procurement B2B yang dilengkapi formulir permintaan penawaran harga (SPH) otomatis terintegrasi ke WhatsApp dan email.</p>
+              <p class="project-desc">Website profil perusahaan dan sistem procurement B2B yang dilengkapi formulir
+                permintaan penawaran harga (SPH) otomatis terintegrasi ke WhatsApp dan email.</p>
               <div class="project-tags">
                 <span class="tech-tag">PHP Native</span>
                 <span class="tech-tag">MySQL</span>
@@ -271,7 +406,8 @@
         <div class="col-12 col-md-6 col-lg-4 swipe-up">
           <article class="project-card">
             <div class="project-thumb">
-              <img src="image/project-smk-ascendia.jpg" alt="Portal SMK Teknologi Ascendia (Prototipe)" class="project-img object-cover" loading="lazy" onerror="this.classList.add('is-broken')" />
+              <img src="image/ascendia.png" alt="Portal SMK Teknologi Ascendia (Prototipe)"
+                class="project-img object-cover" loading="lazy" onerror="this.classList.add('is-broken')" />
               <div class="project-thumb-fallback" aria-hidden="true">
                 <i class="fa-solid fa-graduation-cap"></i>
                 <span>SMK Teknologi Ascendia</span>
@@ -284,7 +420,8 @@
                 <h5 class="project-title">Portal SMK Teknologi Ascendia (Prototipe)</h5>
                 <p class="project-role"><i class="fa-regular fa-user"></i> Full-Stack Developer</p>
               </div>
-              <p class="project-desc">Prototipe portal sekolah terpadu dengan custom URL routing, autentikasi berbasis peran, modul UKS pintar, kantin, upload dokumen BLOB, serta chatbot AI "Ascendia Intelligence".</p>
+              <p class="project-desc">Prototipe portal sekolah terpadu dengan custom URL routing, autentikasi berbasis
+                peran, modul UKS pintar, kantin, upload dokumen BLOB, serta chatbot AI "Ascendia Intelligence".</p>
               <div class="project-tags">
                 <span class="tech-tag">PHP Native</span>
                 <span class="tech-tag">MySQL</span>
@@ -293,7 +430,8 @@
               </div>
               <div class="project-footer">
                 <span class="project-status is-live">Live Prototype</span>
-                <a href="https://smkteknologiascendia.web.id" target="_blank" rel="noopener noreferrer" class="btn btn-project">Live Demo <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                <a href="https://smkteknologiascendia.web.id" target="_blank" rel="noopener noreferrer"
+                  class="btn btn-project">Live Demo <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
               </div>
             </div>
           </article>
@@ -303,7 +441,8 @@
         <div class="col-12 col-md-6 col-lg-4 swipe-up">
           <article class="project-card">
             <div class="project-thumb">
-              <img src="image/project-inventory-pln.jpg" alt="Sistem Monitoring Inventory PLN Icon Plus (Prototype)" class="project-img object-cover" loading="lazy" onerror="this.classList.add('is-broken')" />
+              <img src="image/inventorypln.png" alt="Sistem Monitoring Inventory PLN Icon Plus (Prototype)"
+                class="project-img object-cover" loading="lazy" onerror="this.classList.add('is-broken')" />
               <div class="project-thumb-fallback" aria-hidden="true">
                 <i class="fa-solid fa-boxes-stacked"></i>
                 <span>Inventory PLN Icon Plus</span>
@@ -316,7 +455,8 @@
                 <h5 class="project-title">Sistem Monitoring Inventory PLN Icon Plus (Prototype)</h5>
                 <p class="project-role"><i class="fa-regular fa-user"></i> Full-Stack Developer</p>
               </div>
-              <p class="project-desc">Prototipe aplikasi web inventaris gudang terpusat untuk memudahkan pencarian stok, pengajuan barang, dan alur persetujuan (approval) admin lengkap dengan perancangan UML.</p>
+              <p class="project-desc">Prototipe aplikasi web inventaris gudang terpusat untuk memudahkan pencarian stok,
+                pengajuan barang, dan alur persetujuan (approval) admin lengkap dengan perancangan UML.</p>
               <div class="project-tags">
                 <span class="tech-tag">PHP Native</span>
                 <span class="tech-tag">React.js</span>
@@ -325,143 +465,233 @@
               </div>
               <div class="project-footer">
                 <span class="project-status">Prototype</span>
-                <a href="#" class="btn btn-project">Lihat Detail <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                <a href="#" class="btn btn-project">Lihat Detail <i
+                    class="fa-solid fa-arrow-up-right-from-square"></i></a>
               </div>
             </div>
           </article>
         </div>
 
+        <!-- Project 7 (Previous: Project Python) -->
+        <div class="col-12 col-md-6 col-lg-4 swipe-up">
+          <article class="project-card">
+            <div class="project-thumb">
+              <video src="image/video-py.mp4" autoplay loop muted playsinline class="project-img object-cover"></video>
+              <span class="project-category">Python / Desktop</span>
+              <span class="project-year">2025</span>
+            </div>
+            <div class="content">
+              <div class="project-header">
+                <h5 class="project-title">Project Python</h5>
+                <p class="project-role"><i class="fa-brands fa-python"></i> Python Developer</p>
+              </div>
+              <p class="project-desc">Membuat data untuk manajemen nilai siswa menggunakan bahasa pemrograman Python.
+              </p>
+              <div class="project-tags">
+                <span class="tech-tag">Python</span>
+                <span class="tech-tag">Manajemen Data</span>
+              </div>
+              <div class="project-footer">
+                <span class="project-status">Repository</span>
+                <a href="https://github.com/vanrey17/Bakery-website.git" target="_blank" rel="noopener noreferrer"
+                  class="btn btn-project"><i class="fa-brands fa-github"></i> GitHub</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Project 8 (Previous: Website UMKM) -->
+        <div class="col-12 col-md-6 col-lg-4 swipe-up">
+          <article class="project-card">
+            <div class="project-thumb">
+              <video src="image/video-bakery.mp4" autoplay loop muted playsinline
+                class="project-img object-cover"></video>
+              <span class="project-category">Web UMKM</span>
+              <span class="project-year">2025</span>
+            </div>
+            <div class="content">
+              <div class="project-header">
+                <h5 class="project-title">Website UMKM</h5>
+                <p class="project-role"><i class="fa-regular fa-user"></i> Frontend Developer</p>
+              </div>
+              <p class="project-desc">Membuat Website Bakery untuk UMKM berbasis HTML, CSS, dan JavaScript.</p>
+              <div class="project-tags">
+                <span class="tech-tag">HTML5</span>
+                <span class="tech-tag">CSS3</span>
+                <span class="tech-tag">JavaScript</span>
+              </div>
+              <div class="project-footer">
+                <span class="project-status">Repository</span>
+                <a href="https://github.com/vanrey17/Bakery-website.git" target="_blank" rel="noopener noreferrer"
+                  class="btn btn-project"><i class="fa-brands fa-github"></i> GitHub</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Project 9 (Previous: Website Company Profile) -->
+        <div class="col-12 col-md-6 col-lg-4 swipe-up">
+          <article class="project-card">
+            <div class="project-thumb">
+              <video src="image/video-paragon.mp4" autoplay loop muted playsinline
+                class="project-img object-cover"></video>
+              <span class="project-category">Company Profile</span>
+              <span class="project-year">2025</span>
+            </div>
+            <div class="content">
+              <div class="project-header">
+                <h5 class="project-title">Website Company Profile</h5>
+                <p class="project-role"><i class="fa-regular fa-user"></i> Frontend Developer</p>
+              </div>
+              <p class="project-desc">Membuat Website Company Profile Paragon berbasis HTML, CSS, dan JavaScript.</p>
+              <div class="project-tags">
+                <span class="tech-tag">HTML5</span>
+                <span class="tech-tag">CSS3</span>
+                <span class="tech-tag">JavaScript</span>
+              </div>
+              <div class="project-footer">
+                <span class="project-status">Repository</span>
+                <a href="https://github.com/vanrey17/Project-paragon.git" target="_blank" rel="noopener noreferrer"
+                  class="btn btn-project"><i class="fa-brands fa-github"></i> GitHub</a>
+              </div>
+            </div>
+          </article>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- EXPERIENCES SECTION -->
-<!-- EXPERIENCES SECTION -->
-<section id="experiences">
-  <div class="container ">
-    <h2 class="section-title">Experiences</h2>
+  <!-- EXPERIENCES SECTION -->
+  <section id="experiences">
+    <div class="container ">
+      <h2 class="section-title">Experiences</h2>
 
-    <div class="experience-item swipe-up">
-      <div class="experience-content">
-        <div class="experience-text">
-          <h5>Intenship as a Assistant Projet Team Leader - PT. PLN Icon Plus Palembang</h5>
-          <small>Februari 2022 - September 2022</small>
-          <ul>
-            <li>Mengelola proses pembuatan PR-PO dan Reservasi kebutuhan material, untuk administrasi customer menggunakan aplikasi SAP.</li>
-            <li>Koordinasi , monitoring, verifikasi dokumentasi pemasangan dan kepatuhan Tim instalasi terhadap SOP perusahaan.</li>
-            <li>Memetakan jalur koneksi dari rumah pengguna ke FAT (Fiber Access Terminal) via Google Earth.</li>
-            <li>Manajemen Data (MasterData, CRM, CSS).</li>
-          </ul>
+      <div class="experience-item swipe-up">
+        <div class="experience-content">
+          <div class="experience-text">
+            <h5>Intenship as a Assistant Projet Team Leader - PT. PLN Icon Plus Palembang</h5>
+            <small>Februari 2022 - September 2022</small>
+            <ul>
+              <li>Mengelola proses pembuatan PR-PO dan Reservasi kebutuhan material, untuk administrasi customer
+                menggunakan aplikasi SAP.</li>
+              <li>Koordinasi , monitoring, verifikasi dokumentasi pemasangan dan kepatuhan Tim instalasi terhadap SOP
+                perusahaan.</li>
+              <li>Memetakan jalur koneksi dari rumah pengguna ke FAT (Fiber Access Terminal) via Google Earth.</li>
+              <li>Manajemen Data (MasterData, CRM, CSS).</li>
+            </ul>
+          </div>
+
+          <div class="experience-image">
+            <img src="image/logo-pln-icon-plus.jpg" alt="Experience Image">
+          </div>
         </div>
+      </div>
 
-        <div class="experience-image">
-          <img src="image/logo-pln-icon-plus.jpg" alt="Experience Image">
+      <div class="experience-item swipe-up">
+        <div class="experience-content">
+          <div class="experience-text">
+            <h5>Freelance as a BAPS Team - PT. PLN Icon Plus Palembang</h5>
+            <small>Oktober 2022 - Mei 2023</small>
+            <ul>
+              <li>Mengelola proses Finishing PO untuk pembayaran kepada mitra menggunakan aplikasi SAP.</li>
+              <li>Menyusun laporan dari Purchase Order (PO).</li>
+              <li>Pembuatan GR (Good Receipts) untuk pembayaran mitra.</li>
+              <li>Pembuatan BAI (Berita Acara Instalasi).</li>
+            </ul>
+          </div>
+
+          <div class="experience-image">
+            <img src="image/logo-pln-icon-plus.jpg" alt="Experience Image">
+          </div>
+        </div>
+      </div>
+
+      <div class="experience-item swipe-up">
+        <div class="experience-content">
+          <div class="experience-text">
+            <h5>Teknisi & Staff Tata Usaha - SMK Swakarya Palembang</h5>
+            <small>Maret 2024 - Desember 2025</small>
+            <ul>
+              <li>Menyusun data peserta didik sekolah secara terperinci.</li>
+              <li>Manajemen data administasi peserta didik.</li>
+              <li>Konfigurasi jaringan internet dari provider ke Router Exterder.</li>
+              <li>Melakukan pengecekan dan perbaikan terhadap Komputer, CCTV dan Jaringan secara berkala.</li>
+              <li>Instalasi jaringan internet di Laboratorium praktikum</li>
+              <li>Persiapan UKK, ANBK peserta didik</li>
+            </ul>
+          </div>
+
+          <div class="experience-image">
+            <img src="image/logo-swakarya.jpeg" alt="Experience Image">
+          </div>
         </div>
       </div>
     </div>
-
-    <div class="experience-item swipe-up">
-      <div class="experience-content">
-        <div class="experience-text">
-          <h5>Freelance as a BAPS Team - PT. PLN Icon Plus Palembang</h5>
-          <small>Oktober 2022 - Mei 2023</small>
-          <ul>
-            <li>Mengelola proses Finishing PO untuk pembayaran kepada mitra menggunakan aplikasi SAP.</li>
-            <li>Menyusun laporan dari Purchase Order (PO).</li>
-            <li>Pembuatan GR (Good Receipts) untuk pembayaran mitra.</li>
-            <li>Pembuatan BAI (Berita Acara Instalasi).</li>
-          </ul>
-        </div>
-
-        <div class="experience-image">
-          <img src="image/logo-pln-icon-plus.jpg" alt="Experience Image">
-        </div>
-      </div>
-    </div>
-
-    <div class="experience-item swipe-up">
-      <div class="experience-content">
-        <div class="experience-text">
-          <h5>Teknisi & Staff Tata Usaha - SMK Swakarya Palembang</h5>
-          <small>Maret 2024 - Desember 2025</small>
-          <ul>
-            <li>Menyusun data peserta didik sekolah secara terperinci.</li>
-            <li>Manajemen data administasi peserta didik.</li>
-            <li>Konfigurasi jaringan internet dari provider ke Router Exterder.</li>
-            <li>Melakukan pengecekan dan perbaikan terhadap Komputer, CCTV dan Jaringan secara berkala.</li>
-            <li>Instalasi jaringan internet di Laboratorium praktikum</li>
-            <li>Persiapan UKK, ANBK peserta didik</li>
-          </ul>
-        </div>
-
-        <div class="experience-image">
-          <img src="image/logo-swakarya.jpeg" alt="Experience Image">
-        </div>
-      </div>
-    </div> 
-  </div>
-</section>
+  </section>
 
 
   <!-- CONTACT SECTION -->
-<!-- CONTACT SECTION -->
-<section id="contact" class="bg-dark text-white py-5">
-  <div class="container">
-    <h2 class="section-title text-center mb-5">Let's Work Together</h2>
-    <div class="row g-4">
-      
-      <!-- Left Column: Contact Info -->
-      <div class="col-md-5 swipe-up">
-        <div class="contact-info">
-          <p><strong>My office:</strong><br>Palembang, Sumatera Selatan</p>
-          <hr class="border-light">
-          <p><strong>Call me:</strong><br>+62 882 8631 6873</p>
-          <hr class="border-light">
-          <p><strong>Mail me:</strong><br>reyelvan16@gmail.com</p>
-          <hr class="border-light">
-          <p><strong>Contact & Follow me:</strong></p>
-          <div class="d-flex gap-3 mt-2">
-            <a href="https://www.instagram.com/vanrey__/" class="btn btn-outline-light btn-sm rounded-circle"><i class="fab fa-instagram"></i></a>
-            <a href="https://www.linkedin.com/in/elvan-reynaldi-5588b3337/" class="btn btn-outline-light btn-sm rounded-circle"><i class="fab fa-linkedin-in"></i></a>
-            <a href="https://wa.me/6288286316873" class="btn btn-outline-light btn-sm rounded-circle" target="_blank"><i class="fab fa-whatsapp"></i></a>
+  <!-- CONTACT SECTION -->
+  <section id="contact" class="theme-section-alt py-5">
+    <div class="container">
+      <h2 class="section-title text-center mb-5">Let's Work Together</h2>
+      <div class="row g-4">
+
+        <!-- Left Column: Contact Info -->
+        <div class="col-md-5 swipe-up">
+          <div class="contact-info">
+            <p><strong>My office:</strong><br>Palembang, Sumatera Selatan</p>
+            <hr class="theme-divider">
+            <p><strong>Call me:</strong><br>+62 882 8631 6873</p>
+            <hr class="theme-divider">
+            <p><strong>Mail me:</strong><br>reyelvan16@gmail.com</p>
+            <hr class="theme-divider">
+            <p><strong>Contact & Follow me:</strong></p>
+            <div class="d-flex gap-3 mt-2">
+              <a href="https://www.instagram.com/vanrey__/" class="btn btn-social-theme btn-sm rounded-circle"
+                aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+              <a href="https://www.linkedin.com/in/elvan-reynaldi-5588b3337/"
+                class="btn btn-social-theme btn-sm rounded-circle" aria-label="LinkedIn"><i
+                  class="fab fa-linkedin-in"></i></a>
+              <a href="https://wa.me/6288286316873" class="btn btn-social-theme btn-sm rounded-circle" target="_blank"
+                rel="noopener noreferrer" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            </div>
           </div>
         </div>
-      </div>
 
-      <!-- Right Column: Contact Form -->
-      <div class="col-md-7 swipe-up">
-        <form class="contact-form p-4 rounded"
-            action="https://formspree.io/f/movrpkvg"
-            method="POST">
+        <!-- Right Column: Contact Form -->
+        <div class="col-md-7 swipe-up">
+          <form class="contact-form p-4 rounded" action="https://formspree.io/f/movrpkvg" method="POST">
 
-        <div class="row g-3">
-          <div class="col-md-6">
-            <input type="text" name="name" class="form-control" placeholder="Your Name" required>
-          </div>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <input type="text" name="name" class="form-control" placeholder="Your Name" required>
+              </div>
 
-          <div class="col-md-6">
-            <input type="email" name="email" class="form-control" placeholder="Your Email" required>
-          </div>
+              <div class="col-md-6">
+                <input type="email" name="email" class="form-control" placeholder="Your Email" required>
+              </div>
 
-          <div class="col-12">
-            <input type="text" name="subject" class="form-control" placeholder="Subject" required>
-          </div>
+              <div class="col-12">
+                <input type="text" name="subject" class="form-control" placeholder="Subject" required>
+              </div>
 
-          <div class="col-12">
-            <textarea name="message" class="form-control" rows="5" placeholder="Message" required></textarea>
-          </div>
+              <div class="col-12">
+                <textarea name="message" class="form-control" rows="5" placeholder="Message" required></textarea>
+              </div>
 
-          <div class="col-12 text-end">
-            <button type="submit" class="btn btn-primary">Send Message</button>
-          </div>
+              <div class="col-12 text-end">
+                <button type="submit" class="btn btn-primary">Send Message</button>
+              </div>
+            </div>
+          </form>
+
         </div>
-      </form>
 
       </div>
-
     </div>
-  </div>
-</section>
+  </section>
 
 
 
@@ -472,74 +702,104 @@
   <script src="vendors/bootstrap/JS/bootstrap.bundle.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
 
-<script>
-  const elements = document.querySelectorAll('.swipe-up');
+  <script>
+    const elements = document.querySelectorAll('.swipe-up');
 
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('show');
-      }
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+        }
+      });
+    }, {
+      threshold: 0.15
     });
-  }, {
-    threshold: 0.15
-  });
 
-  elements.forEach(el => observer.observe(el));
-</script>
+    elements.forEach(el => observer.observe(el));
+  </script>
 
-<script>
-  const roles = [
-    {
-      title: "Technician",
-      desc: "Expert in troubleshooting computers, networking, CCTV, and system maintenance."
-    },
-    {
-      title: "UI/UX Designer",
-      desc: "Designing clean, modern, responsive user interfaces with great user experience."
+  <script>
+    const roles = [
+      {
+        title: "Technician",
+        desc: "Expert in troubleshooting computers, networking, CCTV, and system maintenance."
+      },
+      {
+        title: "UI/UX Designer",
+        desc: "Designing clean, modern, responsive user interfaces with great user experience."
+      }
+    ];
+
+    let i = 0;
+    let titleTyped = null;
+    let descTyped = null;
+
+    function playTyped() {
+      let role = roles[i];
+
+      if (titleTyped) titleTyped.destroy();
+      if (descTyped) descTyped.destroy();
+
+      // Ketik title
+      titleTyped = new Typed(".typed-text-output", {
+        strings: [role.title],
+        typeSpeed: 60,
+        backSpeed: 30,
+        showCursor: true,
+        onComplete: function () {
+
+          // Setelah title selesai → ketik deskripsi
+          descTyped = new Typed(".typed-desc", {
+            strings: [role.desc],
+            typeSpeed: 10,
+            backSpeed: 20,
+            showCursor: false,
+            onComplete: function () {
+
+              // Hapus title + deskripsi → ganti ke role berikutnya
+              setTimeout(() => {
+                if (titleTyped) titleTyped.destroy();
+                if (descTyped) descTyped.destroy();
+                document.querySelector(".typed-text-output").textContent = "";
+                document.querySelector(".typed-desc").textContent = "";
+
+                i = (i + 1) % roles.length; // Loop
+                playTyped(); // Play lagi
+
+              }, 1500);
+            }
+          });
+
+        }
+      });
     }
-  ];
 
-  let i = 0;
+    playTyped();
+  </script>
 
-  function playTyped() {
-    let role = roles[i];
+  <script>
+    const themeToggleBtn = document.getElementById('themeToggle');
+    const themeLabel = themeToggleBtn ? themeToggleBtn.querySelector('.theme-toggle-label') : null;
 
-    // Ketik title
-    new Typed(".typed-text-output", {
-      strings: [role.title],
-      typeSpeed: 60,
-      backSpeed: 30,
-      showCursor: true,
-      onComplete: function () {
-
-        // Setelah title selesai → ketik deskripsi
-        new Typed(".typed-desc", {
-          strings: [role.desc],
-          typeSpeed: 10,
-          backSpeed: 20,
-          showCursor: false,
-          onComplete: function () {
-
-            // Hapus title + deskripsi → ganti ke role berikutnya
-            setTimeout(() => {
-              document.querySelector(".typed-text-output").innerHTML = "";
-              document.querySelector(".typed-desc").innerHTML = "";
-
-              i = (i + 1) % roles.length; // Loop
-              playTyped(); // Play lagi
-
-            }, 1500);
-          }
-        });
-
+    function syncThemeUI(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      if (themeLabel) {
+        themeLabel.textContent = theme === 'dark' ? 'Light' : 'Dark';
       }
-    });
-  }
+    }
 
-  playTyped();
-</script>
+    syncThemeUI(document.documentElement.getAttribute('data-theme') || 'dark');
+
+    if (themeToggleBtn) {
+      themeToggleBtn.addEventListener('click', () => {
+        const current = document.documentElement.getAttribute('data-theme') || 'dark';
+        const next = current === 'dark' ? 'light' : 'dark';
+        localStorage.setItem('portfolio-theme', next);
+        syncThemeUI(next);
+      });
+    }
+  </script>
 
 </body>
+
 </html>
-    
